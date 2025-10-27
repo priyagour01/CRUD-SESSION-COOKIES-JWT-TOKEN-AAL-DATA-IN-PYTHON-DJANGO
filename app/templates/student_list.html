@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students List</title>
+</head>
+<body>
+    <h1>Students List</h1>
+    <p>Session Students Count: {{ request.session.student_count }}</p>
+    <p>Cookie Students Count: {{ request.COOKIES.total_students }}</p>
+
+    <form method="get">
+        <input type="text" name="q" placeholder="Search by name or course">
+        <button type="submit">Search</button>
+    </form>
+
+    <a href="{% url 'add_student' %}">Add Student</a>
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th>Course</th>
+            <th>Actions</th>
+        </tr>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.name }}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.age }}</td>
+            <td>{{ s.course }}</td>
+            <td>
+                <a href="{% url 'update_student' s.id %}">Edit</a> |
+                <a href="{% url 'delete_student' s.id %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No Students Found</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
